@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>aim test game</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="panel">
+        <p class="eyebrow">정확도 측정 게임</p>
+        <h1>aim test game</h1>
+        <p class="description">
+          화면에 나타나는 표적을 데스크톱에서는 클릭하고, 모바일에서는 터치하세요.
+          제한 시간 안에 최대한 많이 맞혀 점수를 올리면 됩니다.
+        </p>
+
+        <div class="stats">
+          <div class="stat stat-primary">
+            <span class="label">점수</span>
+            <strong id="score">0</strong>
+          </div>
+          <div class="stat stat-primary">
+            <span class="label">남은 시간</span>
+            <strong id="time">10</strong>
+          </div>
+          <div class="stat">
+            <span class="label">평균 반응속도</span>
+            <strong id="reaction">-</strong>
+          </div>
+          <div class="stat">
+            <span class="label">명중률</span>
+            <strong id="accuracy">-</strong>
+          </div>
+        </div>
+
+        <details class="records">
+          <summary>사이즈별 최고 기록</summary>
+          <div class="records-grid">
+            <div class="record-item">
+              <span class="label">최고 점수</span>
+              <strong id="best">0</strong>
+            </div>
+            <div class="record-item">
+              <span class="label">최고 명중률</span>
+              <strong id="bestAccuracy">-</strong>
+            </div>
+            <div class="record-item">
+              <span class="label">최고 반응속도</span>
+              <strong id="bestReaction">-</strong>
+            </div>
+          </div>
+        </details>
+
+        <div class="settings">
+          <p class="section-title">설정</p>
+          <label class="setting" for="sizeSelect">
+            <span class="label">사이즈 (표적 크기)</span>
+            <select id="sizeSelect">
+              <option value="small">작게</option>
+              <option value="medium" selected>보통</option>
+              <option value="large">크게</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="actions">
+          <button id="startButton" type="button">게임 시작</button>
+          <p id="status" data-tone="neutral">
+            시작 버튼을 누르면 화면에 표적이 나타납니다.
+          </p>
+        </div>
+
+        <section class="summary hidden" id="summary" aria-live="polite">
+          <p class="section-title">이번 결과</p>
+          <div class="summary-grid">
+            <div class="summary-item">
+              <span class="label">최종 점수</span>
+              <strong id="summaryScore">0점</strong>
+            </div>
+            <div class="summary-item">
+              <span class="label">명중률</span>
+              <strong id="summaryAccuracy">-</strong>
+            </div>
+            <div class="summary-item">
+              <span class="label">평균 반응속도</span>
+              <strong id="summaryReaction">-</strong>
+            </div>
+            <div class="summary-item">
+              <span class="label">빗나감</span>
+              <strong id="summaryMisses">0회</strong>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <section class="arena-wrap">
+        <div class="arena" id="arena" aria-label="게임 영역">
+          <div class="countdown hidden" id="countdown" aria-live="assertive"></div>
+          <button
+            id="dot"
+            class="dot hidden"
+            type="button"
+            aria-label="표적"
+          ></button>
+          <div class="crosshair crosshair-x"></div>
+          <div class="crosshair crosshair-y"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

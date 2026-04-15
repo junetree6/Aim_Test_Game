@@ -1,0 +1,9 @@
+{
+  "name": "aim-test-game",
+  "version": "1.0.0",
+  "description": "Simple browser-based aim test game.",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  }
+}
